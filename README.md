@@ -12,16 +12,16 @@ Automated tracking of open and closed issues in [`aws/aws-emulator`](https://git
 ## Current Snapshot & Developer Doomsday Clock
 
 <!-- STATS_START -->
-**Last Checked:** 2026-12-11 09:02 UTC  
+**Last Checked:** 2026-12-12 05:33 UTC  
 **Update Schedule:** every 6 hours (00:05, 06:05, 12:05, 18:05 UTC)  
 - **Developer Doomsday Clock (v2):** 12.0 hours to midnight (clock reads 12:00)  
 - **Agent Resolution Share:** 50.0% combined (public issues 0.0%, agents' own queue 100.0%, weighted 50% / 50%)  
-- **Bug Doom Loop Ratio (public issues):** 1.8 opened per issue closed (last 7.4 days)  
-- **Open Issues:** 692  
+- **Bug Doom Loop Ratio (public issues):** 2.0 opened per issue closed (last 7.2 days)  
+- **Open Issues:** 695  
 - **Closed by AI Agent:** 0  
-- **Closed by Human:** 108  
-- **Closures That Reference a Fix:** 18 of 108 (0 without a reference, 1 declined, 88 withdrawn by the reporter, 1 duplicate)  
-- **Agents' Own Queue (in-repo):** 3,452 open, 26,793 resolved (0 by people)
+- **Closed by Human:** 110  
+- **Closures That Reference a Fix:** 19 of 110 (0 without a reference, 1 declined, 89 withdrawn by the reporter, 1 duplicate)  
+- **Agents' Own Queue (in-repo):** 3,575 open, 27,203 resolved (0 by people)
 <!-- STATS_END -->
 
 ### The Developer Doomsday Clock
