@@ -94,12 +94,29 @@ test('dashboard shows the combined clock, dials, indices and trends', async ({
   );
   await expect(dial('agents').locator('[data-readout]')).toHaveText('107.6');
   // The agents resolve 700 against 686 filed: just ahead.
+  // The agents' queue is files in the emulator repository, not GitHub
+  // issues, so its dial counts "items".
   await expect(dial('agents').locator('[data-gap]')).toHaveText(
-    '▲ 2.2 a day ahead of new issues'
+    '▲ 2.2 a day ahead of new items'
+  );
+  await expect(dial('agents').locator('[data-odometer]')).toHaveAttribute(
+    'aria-label',
+    '86 open items'
+  );
+  // No zero padding on the odometer: 30, not 000030.
+  await expect(dial('public').locator('[data-wheels]')).toHaveText('30');
+  await expect(dial('public').locator('[data-odometer]')).toHaveAttribute(
+    'aria-label',
+    '30 open issues'
   );
   await expect(dial('combined').locator('[data-readout]')).toHaveText('55.7');
   await expect(dial('combined').locator('[data-heading]')).toHaveText(
     'Both queues, weighted'
+  );
+  // Its rates are a weighted average, so it shows no summed open count.
+  await expect(dial('combined').locator('[data-odometer]')).toBeHidden();
+  await expect(dial('combined').locator('[data-gap]')).toContainText(
+    'new items'
   );
 
   await expect(page.locator('[data-stat="share"]')).toHaveText('62.5%');

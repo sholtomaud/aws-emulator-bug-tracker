@@ -300,6 +300,13 @@
       <li>
         <strong>Odometer</strong>: the open backlog, the issues still waiting.
         It is a total, not a rate, so it sits under the dial rather than on it.
+        Each queue's dial has its own; the combined dial has none, because its
+        rates are a weighted average and a summed backlog would not match them.
+      </li>
+      <li>
+        <strong>Issues and items</strong>: the public dial counts GitHub
+        issues. The agents' queue is files in the emulator repository, not
+        GitHub issues, so its dial and the combined dial count "items".
       </li>
       <li>
         <strong>Outer arc</strong>: the gap between the needle and the blue

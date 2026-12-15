@@ -137,9 +137,6 @@
   font-weight: 700;
   text-align: center;
 }
-:host .wheel.lead {
-  opacity: 0.45;
-}
 :host[data-size='small'] .wheel {
   font-size: 0.8125rem;
 }
