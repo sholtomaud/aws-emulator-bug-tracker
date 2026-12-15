@@ -429,7 +429,8 @@ export class DashboardPageComponent extends BaseComponent {
     publicLoop.loop = publicQueue?.loop ?? NO_LOOP;
 
     const agentDial = this.dial('agents');
-    agentDial.heading = "Agents' own queue";
+    agentDial.heading = "Agents' in-repo queue";
+    agentDial.noun = 'items';
     agentDial.hidden = !this.live.agents;
     agentDial.open = agents ? agents.latest.open : null;
     agentDial.velocity = agents?.velocity ?? NO_VELOCITY;
@@ -509,7 +510,7 @@ export class DashboardPageComponent extends BaseComponent {
     this.stat(
       'open-note',
       agents
-        ? `${formatCount(publicQueue.latest.open)} public issues · ${formatCount(agents.latest.open)} in the agents' queue`
+        ? `${formatCount(publicQueue.latest.open)} public GitHub issues · ${formatCount(agents.latest.open)} items in the agents' in-repo queue`
         : 'public issues'
     );
 
@@ -569,9 +570,12 @@ export class DashboardPageComponent extends BaseComponent {
 
     const dial = this.dial('combined');
     dial.heading = agents ? 'Both queues, weighted' : `Combined: ${only}`;
-    dial.open = Math.round(
-      publicQueue.latest.open + (agents?.latest.open ?? 0)
-    );
+    // The rates are a weighted average of two queues of different things,
+    // so the dial counts "items" and shows no open count: a raw sum of
+    // GitHub issues and queue files is neither queue's backlog. The "Open"
+    // tile gives that sum with its breakdown.
+    dial.noun = agents ? 'items' : 'issues';
+    dial.open = agents ? null : Math.round(publicQueue.latest.open);
     dial.velocity = combinedVelocity(publicQueue, agents, publicWeight);
 
     const loop = this.loop('combined');

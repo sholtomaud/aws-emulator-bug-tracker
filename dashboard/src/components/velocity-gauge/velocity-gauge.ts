@@ -24,7 +24,7 @@ export function pace(v: Velocity): Pace {
 }
 
 /**
- * A speedometer for how fast issues are resolved, in issues per day.
+ * A speedometer for how fast a queue's items are resolved, per day.
  *
  * - The needle is everyone's rate: agents and humans together.
  * - The inner arc splits that rate: AI agents (orange), then humans
@@ -50,7 +50,17 @@ export class VelocityGaugeComponent extends BaseComponent {
   scalePeak: number | null = null;
   /** Which queue the dial is for, shown above it. */
   heading = '';
-  /** Open issues, shown on the odometer under the dial; `null` hides it. */
+  /**
+   * What the dial counts, plural: `issues` for GitHub issues, `items` for
+   * the agents' own queue (files in the emulator repository, not GitHub
+   * issues), so the two are never mistaken for each other.
+   */
+  noun = 'issues';
+  /**
+   * Open items, shown on the odometer under the dial; `null` hides it. Only
+   * set it for a single queue: a sum across queues would not match the
+   * dial's weighted rates.
+   */
   open: number | null = null;
   /** A forecast's likely range of issues resolved per day. */
   range: { low: number; high: number } | null = null;
@@ -87,9 +97,9 @@ export class VelocityGaugeComponent extends BaseComponent {
     const frame = this.querySelector<HTMLElement>('[data-gauge]')!;
     frame.setAttribute(
       'aria-label',
-      `${formatRate(resolved)} issues resolved per day: ` +
+      `${formatRate(resolved)} ${this.noun} resolved per day: ` +
         `${formatRate(v.agent)} by AI agents and ${formatRate(v.human)} by humans. ` +
-        `${formatRate(v.arrivals)} new issues arrive per day, so resolution is ` +
+        `${formatRate(v.arrivals)} new ${this.noun} arrive per day, so resolution is ` +
         (state === 'even'
           ? 'level with them'
           : `${formatRate(gap)} a day ${state}`) +
@@ -287,7 +297,7 @@ export class VelocityGaugeComponent extends BaseComponent {
       },
       root
     );
-    unit.textContent = 'ISSUES RESOLVED / DAY';
+    unit.textContent = `${this.noun.toUpperCase()} RESOLVED / DAY`;
 
     frame.replaceChildren(root);
 
@@ -312,10 +322,10 @@ export class VelocityGaugeComponent extends BaseComponent {
     caption.dataset.state = state;
     caption.textContent =
       state === 'even'
-        ? '= Level with new issues'
+        ? `= Level with new ${this.noun}`
         : state === 'ahead'
-          ? `▲ ${formatRate(gap)} a day ahead of new issues`
-          : `▼ ${formatRate(gap)} a day behind new issues`;
+          ? `▲ ${formatRate(gap)} a day ahead of new ${this.noun}`
+          : `▼ ${formatRate(gap)} a day behind new ${this.noun}`;
     const forecast = this.querySelector<HTMLElement>('[data-forecast]')!;
     forecast.hidden = !this.range;
     if (this.range) {
@@ -325,27 +335,18 @@ export class VelocityGaugeComponent extends BaseComponent {
     const odometer = this.querySelector<HTMLElement>('[data-odometer]')!;
     odometer.hidden = this.open === null;
     if (this.open !== null) {
-      const digits = String(Math.max(0, Math.round(this.open))).padStart(
-        6,
-        '0'
-      );
+      // No leading zeros: "004044" read as a different number from 4,044.
+      const digits = String(Math.max(0, Math.round(this.open)));
       const wheels = this.querySelector('[data-wheels]')!;
       wheels.replaceChildren(
-        ...[...digits].map((digit, i) => {
+        ...[...digits].map((digit) => {
           const wheel = document.createElement('span');
           wheel.className = 'wheel';
-          // Leading zeros are dimmed, as on a mechanical counter.
-          if (i < digits.length - String(Math.round(this.open!)).length) {
-            wheel.classList.add('lead');
-          }
           wheel.textContent = digit;
           return wheel;
         })
       );
-      odometer.setAttribute(
-        'aria-label',
-        `${Math.round(this.open)} open issues`
-      );
+      odometer.setAttribute('aria-label', `${digits} open ${this.noun}`);
     }
 
     const item = (
@@ -369,7 +370,7 @@ export class VelocityGaugeComponent extends BaseComponent {
     this.querySelector('[data-legend]')!.replaceChildren(
       item('arc', 'var(--agents)', 'AI agents', v.agent),
       item('arc', 'var(--humans)', 'humans', v.human),
-      item('tick', 'var(--arrivals)', 'new issues a day', v.arrivals)
+      item('tick', 'var(--arrivals)', `new ${this.noun} a day`, v.arrivals)
     );
   }
 }
