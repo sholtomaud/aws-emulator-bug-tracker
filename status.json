@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T05:35:29Z",
+  "updated_at": "2026-12-28T15:58:10Z",
   "schedule": {
     "cron": "5 */6 * * *",
     "runs_per_day": 4,
@@ -17,14 +17,14 @@
   },
   "issues": {
     "source": "graphql",
-    "open": 715,
-    "open_labelled": 619,
+    "open": 698,
+    "open_labelled": 672,
     "open_by_kind": {
-      "behavior": 617,
+      "behavior": 600,
       "feature": 63,
       "other": 35
     },
-    "ever_closed": 381,
+    "ever_closed": 400,
     "reopened": 0
   }
 }
